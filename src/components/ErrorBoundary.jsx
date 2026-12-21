@@ -18,6 +18,11 @@ class ErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
+      // Un fallback explicite (même null) remplace le message d'erreur :
+      // utile pour les éléments décoratifs qui ne doivent pas casser la page.
+      if (this.props.fallback !== undefined) {
+        return this.props.fallback;
+      }
       return (
         <div style={{ padding: 16 }}>
           <div style={{

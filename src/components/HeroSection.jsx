@@ -4,6 +4,7 @@ import { ArrowRight, Apple, Play, Star } from "lucide-react";
 import { getStoreUrl, trackEvent } from "../utils/storeRedirect";
 import PLACEHOLDER_LINKS from "../config/links";
 import COLORS from "../config/colors";
+import ErrorBoundary from "./ErrorBoundary";
 const AuroraLazy = React.lazy(() => import("./Aurora"));
 // Mixed quality profile: hero moderate quality 70
 import phonePicture from "../assets/Mockup.png?w=360;420;520;640;800;960&format=avif;webp&quality=70&as=picture";
@@ -18,14 +19,16 @@ const HeroSection = () => {
 
         {/* Aurora WebGL background (lazy) - Disabled on mobile for performance */}
         {typeof window !== 'undefined' && window.innerWidth >= 768 && (
-          <Suspense fallback={null}>
-            <AuroraLazy
-              colorStops={[COLORS.brandBlue, COLORS.brandOrange, "#FFFFFF"]}
-              blend={0.6}
-              amplitude={1.25}
-              speed={0.65}
-            />
-          </Suspense>
+          <ErrorBoundary fallback={null}>
+            <Suspense fallback={null}>
+              <AuroraLazy
+                colorStops={[COLORS.brandBlue, COLORS.brandOrange, "#FFFFFF"]}
+                blend={0.6}
+                amplitude={1.25}
+                speed={0.65}
+              />
+            </Suspense>
+          </ErrorBoundary>
         )}
 
         {/* CONTENT + IMAGE LAYOUT */}
