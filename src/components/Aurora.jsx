@@ -144,11 +144,23 @@ export default function Aurora(props) {
     const ctn = ctnDom.current;
     if (!ctn) return;
 
-    const renderer = new Renderer({
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: true
-    });
+    // Fond décoratif : sans WebGL2 (navigateur ancien, GPU désactivé,
+    // outils de capture d'écran), on n'affiche rien au lieu de planter la page.
+    let renderer;
+    try {
+      renderer = new Renderer({
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: true
+      });
+    } catch {
+      return;
+    }
+    // Le shader utilise GLSL ES 3.0 (#version 300 es) : WebGL2 obligatoire.
+    if (!renderer.gl || !renderer.isWebgl2) {
+      renderer.gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      return;
+    }
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     gl.enable(gl.BLEND);
